@@ -56,6 +56,17 @@
       enable = true;
       package = pkgs.kdePackages.kdeconnect-kde;
     };
+
+    rsi-launcher = {
+      enable = true;
+      preCommands = ''
+        export MANGOHUD=1
+      '';
+      # Uncomment if you get cursor problems under Hyprland/niri:
+      # patchXwayland = true;
+      # Fallback if wine-astral gives trouble:
+      # umu.enable = true;  # GE-Proton via umu-launcher
+    };
   };
 
   boot = {
@@ -389,5 +400,15 @@
       ensureDefaultPrinter = "Canon_G4010";
     };
     enableRedistributableFirmware = true;
+  };
+
+  nix.settings = {
+    extra-substituters = ["https://nix-citizen.cachix.org"];
+    extra-trusted-public-keys = ["nix-citizen.cachix.org-1:lPMkWc2X8XD4/7YPEEwXKKBg+SVbYTVrAaLA2wQTKCo="];
+  };
+
+  zramSwap = {
+    enable = true;
+    memoryPercent = 50;
   };
 }

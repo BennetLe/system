@@ -34,6 +34,7 @@
     agenix.url = "github:ryantm/agenix";
     nix-gaming.url = "github:fufexan/nix-gaming";
     affinity-nix.url = "github:mrshmllow/affinity-nix";
+    nix-citizen.url = "github:LovingMelody/nix-citizen";
   };
 
   outputs = inputs @ {
@@ -49,6 +50,7 @@
     nixos-hardware,
     agenix,
     affinity-nix,
+    nix-citizen,
     ...
   }: let
     vars = {
@@ -79,6 +81,7 @@
           nixos-hardware
           agenix
           affinity-nix
+          nix-citizen
           ;
       }
     );

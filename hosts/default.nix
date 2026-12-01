@@ -34,6 +34,7 @@ in {
       inputs.stylix.nixosModules.stylix
       inputs.spicetify-nix.nixosModules.spicetify
       inputs.agenix.nixosModules.default
+      inputs.nix-citizen.nixosModules.default
 
       home-manager.nixosModules.home-manager
       {
