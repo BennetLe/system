@@ -117,6 +117,18 @@
             };
           }
           {
+            SABnzbd = {
+              description = "Usenet downloader";
+              href = "http://127.0.0.1:12345";
+              icon = "sabnzbd.png";
+              widget = {
+                type = "sabnzbd";
+                url = "http://127.0.0.1:12345";
+                key = "{{HOMEPAGE_VAR_SABNZBD_KEY}}";
+              };
+            };
+          }
+          {
             Seerr = {
               description = "Media requests";
               href = "http://127.0.0.1:5055";
