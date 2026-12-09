@@ -577,6 +577,8 @@ in {
         server = [
           "127.0.0.53" # resolved stub → VPN-aware routing (Proton/AdGuard)
           "/tailcd4427.ts.net/100.100.100.100" # MagicDNS
+          "/lan/192.168.178.150" # Home Assistant DNS (LAN)
+          "/lan/100.84.167.89" # Home Assistant DNS (tailnet, when away)
           "/100.in-addr.arpa/100.100.100.100" # optional: reverse lookups for tailnet IPs
         ];
       };
