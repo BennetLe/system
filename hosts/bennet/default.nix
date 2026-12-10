@@ -3,7 +3,39 @@
   inputs,
   config,
   ...
-}: {
+}: let
+  thmVpncScript = pkgs.writeShellScript "thm-vpnc-script" ''
+    ${pkgs.vpnc-scripts}/bin/vpnc-script "$@"
+    rc=$?
+    case "$reason" in
+      connect)
+        # Split DNS: *.thm.de → THM DNS via tunnel, everything else unchanged
+        ${pkgs.systemd}/bin/resolvectl dns "$TUNDEV" $INTERNAL_IP4_DNS
+        ${pkgs.systemd}/bin/resolvectl domain "$TUNDEV" '~thm.de'
+        # Tunnel is IPv4-only → stop IPv6 from bypassing it
+        ${pkgs.iproute2}/bin/ip -6 route replace unreachable default metric 1
+        ;;
+      disconnect)
+        ${pkgs.iproute2}/bin/ip -6 route del unreachable default metric 1 2>/dev/null || true
+        ;;
+    esac
+    exit $rc
+  '';
+
+  thmVpnRoot = pkgs.writeShellScript "thm-vpn-root" ''
+    set -eu
+    { read -r user; read -r pass; } < ${config.age.secrets.thm-vpn.path}
+    printf '%s\n' "$pass" | exec ${pkgs.openconnect}/bin/openconnect \
+      --script ${thmVpncScript} \
+      -u "$user" \
+      --passwd-on-stdin \
+      vpn.thm.de "$@"
+  '';
+
+  thm-vpn = pkgs.writeShellScriptBin "thm-vpn" ''
+    exec sudo ${thmVpnRoot} "$@"
+  '';
+in {
   imports = [
     ./hardware-configuration.nix
     ./hardware.nix
@@ -171,6 +203,7 @@
         soundcraft
         deckcraft
         iw
+        thm-vpn
       ]
       ++ [
         pkgsRocm.blender

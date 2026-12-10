@@ -4,4 +4,5 @@ let
   framework = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhKJD5LXtdC2C/jkjNrs749Ko/hr0tJA4sZRrfX268P bennet@nixos";
 in {
   "homepage.env.age".publicKeys = [bennet bennet-user];
+  "thm-vpn.age".publicKeys = [bennet bennet-user];
 }
