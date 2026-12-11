@@ -448,8 +448,12 @@ in {
     nix-ld = {
       enable = true;
       libraries = with pkgs; [
+        stdenv.cc.cc.lib
+        zlib
+        libdrm
+        numactl
         elfutils
-        ncurses5
+        ncurses
       ];
     };
     ssh.startAgent = false;
